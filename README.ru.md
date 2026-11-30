@@ -54,6 +54,8 @@ cargo build --release
 
 Установщик собирает [workflow Build](.github/workflows/build.yml) с помощью WiX.
 
+При разработке этого программного обеспечения использовались ИИ-инструменты.
+
 ## Скриншот
 
 <p align="left">

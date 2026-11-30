@@ -54,6 +54,8 @@ cargo build --release
 
 The installer is built by the [Build workflow](.github/workflows/build.yml) with WiX.
 
+AI tools were used in the development of this software.
+
 ## Screenshot
 
 <p align="left">
