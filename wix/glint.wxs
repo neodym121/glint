@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Glint installer (WiX v5), built by .github/workflows/build.yml from the repository root:
+
+      wix build wix/glint.wxs -arch x64 -d Version=1.0.0 -d ExePath=target/release/glint.exe -o Glint.msi
+
+  Version is the numeric part of the Cargo version: MSI versions have no pre-release tag.
+  Per machine: glint.exe in Program Files\Glint and a Start menu shortcut.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="Glint"
+      Manufacturer="neodym"
+      Version="$(var.Version)"
+      UpgradeCode="29B0AC87-7413-4677-B338-01AB26470188"
+      Scope="perMachine">
+
+    <!-- A beta and its release share x.y.z, so the same version replaces the installed one too. -->
+    <MajorUpgrade
+        AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="A newer version of Glint is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="GlintIcon" SourceFile="assets\glint.ico" />
+    <Property Id="ARPPRODUCTICON" Value="GlintIcon" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Glint">
+        <Component Id="GlintExe">
+          <File Id="GlintExe" Source="$(var.ExePath)" Name="glint.exe" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut">
+        <Shortcut
+            Id="StartMenuShortcut"
+            Name="Glint"
+            Description="Screen OCR and translation"
+            Target="[#GlintExe]"
+            WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue
+            Root="HKCU"
+            Key="Software\Glint"
+            Name="StartMenuShortcut"
+            Type="integer"
+            Value="1"
+            KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="Glint">
+      <ComponentRef Id="GlintExe" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+  </Package>
+</Wix>
